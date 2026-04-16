@@ -1,95 +1,130 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="kk">
 <head>
-  <meta charset="UTF-8">
-  <title>Қаржы ойыны</title>
-  <style>
-    body {
-      font-family: Arial;
-      text-align: center;
-      background: #f5f7ff;
-    }
-    h1 {
-      color: #2c3e50;
-    }
-    button {
-      padding: 10px 15px;
-      margin: 8px;
-      font-size: 16px;
-      cursor: pointer;
-      border-radius: 10px;
-      border: none;
-      background: #4a6cf7;
-      color: white;
-    }
-    button:hover {
-      background: #2f55e0;
-    }
-    .box {
-      background: white;
-      padding: 20px;
-      margin: 20px auto;
-      width: 300px;
-      border-radius: 15px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    }
-  </style>
+<meta charset="UTF-8">
+<title>Әдеттер банкі v2</title>
+
+<style>
+  body {
+    font-family: Arial;
+    background: #eef3ff;
+    text-align: center;
+    padding: 20px;
+  }
+
+  h1 {
+    color: #2c3e50;
+  }
+
+  .card {
+    background: white;
+    width: 340px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  button {
+    width: 100%;
+    margin: 8px 0;
+    padding: 12px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    background: #4a6cf7;
+    color: white;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #2f55e0;
+  }
+
+  .money {
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .log {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #555;
+  }
+</style>
 </head>
 
 <body>
 
-<h1>💰 Қаржы ойыны</h1>
+<h1>🏦 Әдеттер банкі v2</h1>
 
-<div class="box">
-  <h2>Баланс: <span id="money">100</span> тг</h2>
+<div class="card">
+  <div class="money">Баланс: <span id="money">100</span> тг</div>
 
-  <button onclick="buyToy()">🧸 Игрушка (-30)</button>
-  <button onclick="buyCandy()">🍬 Сладость (-10)</button>
-  <button onclick="bank()">🏦 Банк (+10%)</button>
-  <button onclick="risk()">🎲 Риск</button>
+  <button onclick="day()">💰 Күндік 100 тг алу</button>
+  <button onclick="eventAction()">🎉 Оқиға</button>
+  <button onclick="bank()">🏦 Жинақ (+10%)</button>
+  <button onclick="spend()">🛍 50 тг жұмсау</button>
+  <button onclick="goal()">🎯 Мақсат +200 бонус</button>
+
+  <div class="log" id="log">Ойынды баста 🙂</div>
 </div>
 
 <script>
+
 let money = 100;
 
 function update() {
   document.getElementById("money").innerText = money;
 }
 
-function buyToy() {
-  if (money >= 30) {
-    money -= 30;
-  } else {
-    alert("Ақша жетпейді!");
-  }
-  update();
+function log(text) {
+  document.getElementById("log").innerText = text;
 }
 
-function buyCandy() {
-  if (money >= 10) {
-    money -= 10;
+function day() {
+  money += 100;
+  update();
+  log("💰 Күндік ақша +100 тг алдың");
+}
+
+function eventAction() {
+  let r = Math.random();
+
+  if (r < 0.5) {
+    money += 300;
+    log("🎂 Оқиға: бонус +300 тг");
   } else {
-    alert("Ақша жетпейді!");
+    money -= 100;
+    log("😅 Оқиға: шығын -100 тг");
   }
+
   update();
 }
 
 function bank() {
   money = Math.floor(money * 1.1);
   update();
+  log("🏦 Жинақ: +10% өсім");
 }
 
-function risk() {
-  let chance = Math.random();
-  if (chance > 0.5) {
-    money += 20;
-    alert("🎉 Ұттың +20!");
+function spend() {
+  if (money >= 50) {
+    money -= 50;
+    log("🛍 50 тг жұмсадың");
   } else {
-    money -= 15;
-    alert("😢 Ұтылдың -15!");
+    log("❌ Ақша жетпейді");
   }
   update();
 }
+
+function goal() {
+  money += 200;
+  update();
+  log("🎯 Мақсат бонусы +200 тг");
+}
+
 </script>
 
 </body>
