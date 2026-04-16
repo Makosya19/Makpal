@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Банк привычек v2</title>
+
+<style>
+  body {
+    font-family: Arial;
+    background: #eef3ff;
+    text-align: center;
+    padding: 20px;
+  }
+
+  h1 { color: #2c3e50; }
+
+  .card {
+    background: white;
+    width: 340px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  button {
+    width: 100%;
+    margin: 8px 0;
+    padding: 12px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    background: #4a6cf7;
+    color: white;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #2f55e0;
+  }
+
+  .money {
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .log {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #555;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>🏦 Банк привычек v2</h1>
+
+<div class="card">
+  <div class="money">Баланс: <span id="money">100</span> тг</div>
+
+  <button onclick="day()">💰 Новый день +100</button>
+  <button onclick="eventAction()">🎉 Событие</button>
+  <button onclick="bank()">🏦 Копилка +10%</button>
+  <button onclick="spend()">🛍 Потратить 50</button>
+  <button onclick="goal()">🎯 Мечта + бонус</button>
+
+  <div class="log" id="log">Начни игру 🙂</div>
+</div>
+
+<script>
+
+let money = 100;
+
+function update() {
+  document.getElementById("money").innerText = money;
+}
+
+function log(text) {
+  document.getElementById("log").innerText = text;
+}
+
+function day() {
+  money += 100;
+  update();
+  log("💰 Ты получил 100 тг за день");
+}
+
+function eventAction() {
+  let r = Math.random();
+
+  if (r < 0.5) {
+    money += 300;
+    log("🎂 Событие: бонус +300");
+  } else {
+    money -= 100;
+    log("😅 Событие: неожиданные расходы -100");
+  }
+
+  update();
+}
+
+function bank() {
+  money = Math.floor(money * 1.1);
+  update();
+  log("🏦 Деньги выросли в копилке +10%");
+}
+
+function spend() {
+  if (money >= 50) {
+    money -= 50;
+    log("🛍 Ты потратил 50 тг");
+  } else {
+    log("❌ Не хватает денег");
+  }
+  update();
+}
+
+function goal() {
+  money += 200;
+  update();
+  log("🎯 Ты приблизился к мечте +200");
+}
+
+</script>
+
+</body>
+</html>
